@@ -1034,6 +1034,7 @@ table.wth thead th{white-space:normal}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .mq-track{flex-wrap:wrap;width:auto;justify-content:center}
 }
+.abars{display:grid;gap:10px;margin:6px 0 10px}.abar{display:grid;grid-template-columns:minmax(150px,220px) 1fr minmax(120px,190px);align-items:center;gap:12px;font-size:13.5px}.abl{font-weight:600}.abt{height:14px;background:var(--well,#EEF2F5);border:1px solid var(--line)}.abt i{display:block;height:100%;min-width:4px}.abar em{font-style:normal;color:var(--muted);font-size:12.5px}@media(max-width:720px){.abar{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1485,6 +1486,17 @@ function miniProduct(kind){
   s+=q.poly(q.qY(-2.1,2.5,2.3,3.5,yF),'#2B3A48');[[-1.7,'#3DCD58'],[-1.1,'#3DCD58'],[-.5,'#F0A928']].forEach(([xa,c])=>s+=q.poly(q.qY(xa,xa+.35,2.75,3.1,yF),c));
   const a=q.ip(2.1,0,4.05),b=q.ip(2.1,0,6.1);s+=`<path d="M${f1(a[0])} ${f1(a[1])}V${f1(b[1])}" stroke="#5B6670" stroke-width="3" stroke-linecap="round"/>`}
  else if(kind==='pmescreen'){const q=kit(17,120,96);s+=q.monitor(-2,-1.2)}
+ else if(kind==='rea'){const q=kit(13,120,96);s+=q.box(-3.4,-1.4,0,7,2.8,.25,MAT.plinth)+q.box(-3,-1,.25,6.2,2,4.4,{t:'#E9EDF0',l:'#D5DCE2',r:'#BBC5CE'});const yF=1;
+  s+=q.poly(q.qY(-2.5,2.7,2.9,4.1,yF),'#2B3A48');[['#3DCD58'],['#3DCD58'],['#F0A928'],['#E5484D'],['#8A96A1']].forEach(([c],i)=>s+=q.poly(q.qY(-2.1+i*.9,-1.65+i*.9,3.3,3.7,yF),c));
+  s+=q.poly(q.qY(-2.5,-.6,.8,1.3,yF),'#C9D2DA')+q.poly(q.qY(.4,2.7,.8,2.2,yF),'#DDE3E8');
+  const a=q.ip(2.4,0,4.65),b=q.ip(5.4,-1.2,6.6),c=q.ip(6.6,2.2,3.2),d=q.ip(3.6,1.1,1.1);
+  s+=`<path d="M${f1(a[0])} ${f1(a[1])}C${f1(b[0])} ${f1(b[1])} ${f1(c[0]+30)} ${f1(c[1]-34)} ${f1(c[0])} ${f1(c[1])}S${f1(d[0]+18)} ${f1(d[1]+10)} ${f1(d[0])} ${f1(d[1])}" fill="none" stroke="#F0A928" stroke-width="2.6" stroke-linecap="round"/>`;
+  const L=q.ip(-4.6,1.4,.9);s+=q.box(-5.1,.9,0,1,1,.9,{t:'#5B6670',l:'#4A545E',r:'#3B444D'})+`<ellipse cx="${f1(L[0])}" cy="${f1(L[1]-1)}" rx="5.2" ry="3" fill="#5CF0FA" opacity=".9"/>`}
+ else if(kind==='ufes'){const q=kit(12,120,104);s+=q.box(-4.2,-1.8,0,8.4,3.6,.3,MAT.plinth);
+  const cyl=(x,y,z0,h,r,top,side)=>{const A=q.ip(x,y,z0),B=q.ip(x,y,z0+h),rx=r*q.K*1.2247,ry=rx/1.732;
+   return `<path d="M${f1(A[0]-rx)} ${f1(A[1])}V${f1(B[1])}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(B[0]+rx)} ${f1(B[1])}V${f1(A[1])}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(A[0]-rx)} ${f1(A[1])}Z" fill="${side}" stroke="rgba(40,60,80,.18)" stroke-width=".6"/><ellipse cx="${f1(B[0])}" cy="${f1(B[1])}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${top}" stroke="rgba(40,60,80,.18)" stroke-width=".6"/>`};
+  [-2.6,0,2.6].forEach(x=>{s+=cyl(x,0,.3,3.2,.85,'#DCE3E9','#AEB9C3')+cyl(x,0,3.5,2.2,.55,'#F2F5F7','#C9D2DA')+cyl(x,0,5.7,.5,.75,'#E07800','#C86A00')});
+  s+=q.box(4.6,-1,0,1.8,1.8,2.4,{t:'#4B5A68',l:'#3B4855',r:'#2F3A45'});const yF=.8;s+=q.poly(q.qY(4.9,5.4,1.6,1.9,yF),'#3DCD58')+q.poly(q.qY(5.6,6.1,1.6,1.9,yF),'#E5484D')}
  return `<svg viewBox="0 0 240 180" class="iso mini\" role="img" aria-label="제품 일러스트">${s}</svg>`;
 }
 
@@ -1756,7 +1768,7 @@ const CO={name:'(주)에스캡엔지니어링',en:'SCAB Engineering Co., Ltd.',c
 
 const BRANDS={
  abb:{name:'ABB',color:'#FF000F',tx:'#EB000E',txd:'#FF2431',logo:'brand_abb',role:'ABB 제품 공급',scope:'LV · MV · PA 제품',
-   intro:'보호계전기(Relion), 고속절체(SUE), 동기투입장치(SYNCHROTACT), 스마트 변전소(SSC600), 고·저압 차단기, 공정자동화(PA) 계측기기',
+   intro:'보호계전기(Relion), 고속절체(SUE), 동기투입장치(SYNCHROTACT), 스마트 변전소(SSC600), 아크 보호(REA · UFES), 고·저압 차단기, 공정자동화(PA) 계측기기',
    made:[['보호계전기','FI'],['차단기','IT · CN'],['HSBT','DE'],['동기투입장치','CH']],site:'https://new.abb.com/kr'},
  schneider:{name:'Schneider Electric',color:'#3DCD58',tx:'#238635',txd:'#3DCD58',logo:'brand_se',role:'Schneider Electric Korea 대리점',scope:'DE · PP 제품 / EOCR',
    intro:'EcoStruxure 기반 보호계전기(Easergy), 디지털 미터(PowerLogic), 저·고압 차단기, EOCR 모터 보호와 MCC 모니터링',
@@ -1787,6 +1799,8 @@ const PRODUCTS=[
  P('abb-islimiter','abb','breaker','고장전류 한류기','Is-Limiter','abb_islimiter_v2',['고장전류를 수 ms 내 차단','기존 차단기 · 모선 정격 유지 가능','국내 대형 플랜트 적용 실적']),
  P('abb-lvcb','abb','lv','저압 차단기','ACB · MCCB · MCB','abb_lvcb',['보조 계전기','배전반 · 플랜트 적용']),
  P('abb-afdd','abb','lv','아크 고장 차단기','AFDD · S-ARC1 · DS-ARC1','abb_afdd',['저압 아크 고장 검출 · 차단','전기 화재 예방']),
+ P('abb-rea','abb','relay','아크 보호 시스템','REA 101 · 103 · 105 · 107','abb_rea',['아크 빛 + 과전류 조건, 2.5 ms 이내 트립 명령','확장 유닛으로 구획별 선택 트립 · 고장 위치 표시','공기절연 저압 · 고압 배전반 적용']),
+ P('abb-ufes','abb','breaker','초고속 접지 개폐기','UFES · QRU100 · U1','abb_ufes',['1.5 ms 이내 3상 접지, 아크를 4 ms 이내 소멸','REA 시스템과 연동 (QRU100 트립 유닛)','저압 1.4 kV부터 고압 36 kV까지 (40.5 kV 협의)']),
  P('abb-tx','abb','pa','전송기','압력 · 온도 · 유량','abb_tx',['공정자동화(PA) 계측']),
  P('abb-pos','abb','pa','밸브 포지셔너','Positioner','abb_pos',['플랜트 · 발전 적용']),
  P('abb-ana','abb','pa','분석기','Analyzer','abb_ana',['공정 분석']),
@@ -2044,7 +2058,7 @@ const chipBrand=k=>{const b=BRANDS[k];return `<span class="chip" style="--bc:${b
 const waveIcon=`<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 20 Q12 2 22 20 T42 20 T62 20 T82 20 T102 20 T122 20" fill="none" stroke="currentColor" stroke-width="3" opacity=".35"/><path d="M2 20 Q12 6 22 20 T42 20 T62 20 T82 20 T102 20" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 function pImg(p){
  if(p.img)return `<img src="${A(p.img)}" alt="${esc(p.name)} ${esc(p.model)}" loading="lazy">`;
- const mk={'sf-svg':'container','sf-pq':'pqcab','sf-sa':'relaypanel','se-th110':'thsensor','se-heattag':'heattag','se-pas600':'gateway','se-pme':'pmescreen'}[p.id];if(mk)return ISO.miniProduct(mk);
+ const mk={'sf-svg':'container','sf-pq':'pqcab','sf-sa':'relaypanel','se-th110':'thsensor','se-heattag':'heattag','se-pas600':'gateway','se-pme':'pmescreen','abb-rea':'rea','abb-ufes':'ufes'}[p.id];if(mk)return ISO.miniProduct(mk);
  const b=BRANDS[p.brand];
  return `<div class="plate" style="--bc:${b.color};color:${b.color}"><span class="pl-b">${esc(b.name)}</span>${p.cat==='pq'?waveIcon:''}<span class="pl-m">${esc(p.model)}</span></div>`;
 }
@@ -2080,7 +2094,7 @@ const SLIDES_ALL=[
   cta:[['solutions-mcc','솔루션 보기','pri'],['products-schneider','Schneider 제품','ghost']],
   vis:()=>`<div class="iso-vis" id="isoHeroMC">${ISO.sceneMCC()}</div><p class="iso-cap"><b>SMART MCC</b><span>EOCR 모터 보호 → EOCR Edge 데이터 수집 → 모니터링 · 예지 정비</span></p>`},
  {id:'arc',on:true,since:'2026-11',eb:'ARC · FIRE SAFETY',h:'아크를 먼저 끊는<br>전기화재 예방',
-  p:'저압 분전반은 AFDD로, 고압 배전반은 아크 보호계전기로 아크 사고를 차단합니다. ABB · Schneider · 상도일렉트릭 AFDD를 현장에 맞춰 선정합니다.',
+  p:'저압 분전반은 AFDD로, 고압 배전반은 ABB REA 아크 보호 시스템과 초고속 접지 개폐기(UFES)로 아크 사고를 차단합니다. AFDD는 ABB · Schneider · 상도일렉트릭 제품을 현장에 맞춰 선정합니다.',
   cta:[['solutions-arc','솔루션 보기','pri'],['contact','상담 요청','ghost']],
   vis:()=>`<div class="iso-vis" id="isoHeroAR">${ISO.sceneARC()}</div><p class="iso-cap"><b id="arHeroStep">01 / 03</b><span id="arHeroCap">${HCAP.ar[0]}</span></p>`},
  {id:'thermal',on:true,since:'2026-11',eb:'THERMAL MONITORING',h:'연기가 나기 전에<br>배전반 과열 감지',
@@ -2425,9 +2439,12 @@ function pgSolArc(){
    <tr><th style="font-weight:600">대상</th><td>분전반 분기 회로 (콘센트 · 조명 · 소형 부하)</td><td>배전반 내부 (모선실 · 차단기실 · 케이블실)</td></tr>
    <tr><th style="font-weight:600">검출 방식</th><td>전류 파형 분석으로 직렬 · 병렬 아크 판별</td><td>아크 빛(광센서)과 과전류를 함께 확인</td></tr>
    <tr><th style="font-weight:600">동작</th><td>해당 분기 회로만 차단</td><td>상위 차단기 고속 트립으로 아크 에너지 제한</td></tr>
-   <tr><th style="font-weight:600">관련 제품</th><td>ABB S-ARC1 · DS-ARC1 / Schneider Acti9 Active / 상도일렉트릭 지능형 아크차단기</td><td>ABB REX615 / Schneider Easergy P3</td></tr>
+   <tr><th style="font-weight:600">관련 제품</th><td>ABB S-ARC1 · DS-ARC1 / Schneider Acti9 Active / 상도일렉트릭 지능형 아크차단기</td><td>ABB REA 101 · 103 · 105 · 107 + UFES / ABB REX615 / Schneider Easergy P3</td></tr>
   </tbody></table></div><p class="note">현장 배전 구성과 부하 특성에 따라 적용 범위와 제품을 함께 검토합니다.</p></div>
- <div class="block">${blockHead('관련 제품')}${relCards(['abb-afdd','se-afdd','sd-afdd','abb-relion','se-easergy'])}</div>`;
+ <div class="block">${blockHead('고압 아크 보호 — ABB REA 시스템')}<p class="lead">광센서로 아크 빛을 검출하고 메인 유닛 REA 101이 과전류(I>)를 함께 확인해, 2.5 ms 이내에 고장 구간에 전원을 공급하는 차단기로 트립 명령을 냅니다</p><div class="tbl-wrap"><table><thead><tr><th>유닛</th><th>역할</th><th>센서 입력</th><th>트립 출력</th></tr></thead><tbody><tr><th style="font-weight:600">REA 101 (메인)</th><td>과전류(I>) 판정 · 시스템 마스터, 확장 유닛 최대 10대 (Port A · B 각 5대)</td><td>광섬유 센서 1</td><td>고속 출력 HSO1 · HSO2 (2.5 ms 이내) + 트립 릴레이</td></tr><tr><th style="font-weight:600">REA 103 (확장)</th><td>아크 빛 검출 · 위치 표시 (REA 101로 전달)</td><td>광섬유 센서 2</td><td>—</td></tr><tr><th style="font-weight:600">REA 105 (확장)</th><td>아크 빛 검출 + REA 101 과전류 신호 동시 조건으로 선택 트립</td><td>광섬유 센서 1</td><td>고속 출력 HSO 1</td></tr><tr><th style="font-weight:600">REA 107 (확장)</th><td>구획별 렌즈 센서 · 위치 표시 (REA 101로 전달)</td><td>렌즈 센서 8</td><td>—</td></tr></tbody></table></div><ol class="numlist"><li><div><b>빛 + 전류 2중 조건</b><span>아크 빛과 과전류가 동시에 있을 때만 트립 — 외부 빛에 의한 오동작 방지</span></div></li><li><div><b>구획별 선택 트립</b><span>피더 케이블실 아크는 REA 105가 해당 피더 차단기만, 모선 구간 아크는 REA 101이 인입 차단기를 트립</span></div></li><li><div><b>차단 실패 보호 (CBFP)</b><span>차단기가 열리지 않으면 100 · 150 ms 뒤 상위 차단기로 트립 확대</span></div></li><li><div><b>이중 인입 · 모선 연결</b><span>Optolink 또는 REA 105로 REA 101 사이에 과전류 정보를 주고받아 양쪽 전원을 함께 차단</span></div></li></ol></div>
+ <div class="block">${blockHead('초고속 아크 소멸 — ABB UFES')}<p class="lead">REA가 아크를 검출하면 UFES의 1차 개폐 요소(U1)가 1.5 ms 이내에 3상을 접지로 단락시켜 아크를 4 ms 이내에 소멸시킵니다. 남은 고장전류는 상위 차단기가 차단합니다</p><div class="abars"><div class="abar"><span class="abl">과전류 계전기 시간 협조</span><div class="abt"><i style="width:100%;background:#E5484D"></i></div><em>수백 ms</em></div><div class="abar"><span class="abl">REA + 차단기 트립</span><div class="abt"><i style="width:22%;background:#F0A928"></i></div><em>2.5 ms + 차단기 동작 시간</em></div><div class="abar"><span class="abl">REA + UFES</span><div class="abt"><i style="width:3%;background:#2BD4A0"></i></div><em>4 ms 이내 소멸</em></div></div><p class="note">아크 지속 시간 비교 (개념도) — 차단기 동작 시간은 기종에 따라 다르며, 아크 지속 시간이 짧을수록 아크 에너지와 설비 손상이 줄어듭니다.</p><div class="tbl-wrap"><table><thead><tr><th>U1 정격 전압</th><th>정격 단시간 전류</th><th>비고</th></tr></thead><tbody><tr><th style="font-weight:600">36 kV</th><td>40 kA · 3 s</td><td>40.5 kV 협의</td></tr><tr><th style="font-weight:600">17.5 kV</th><td>50 kA · 3 s</td><td>63 kA · 1 s</td></tr><tr><th style="font-weight:600">1.4 kV (저압)</th><td>100 kA · 0.5 s</td><td>—</td></tr></tbody></table></div><ol class="numlist"><li><div><b>구성</b><span>트립 유닛 QRU100 + 1차 개폐 요소 U1 3개 (상별 1개)</span></div></li><li><div><b>REA 연동</b><span>QRU100은 외부 검출 장치 전용 — REA 101의 Optolink 또는 고속 출력(HSO)으로 트리거</span></div></li><li><div><b>동작 후 교체</b><span>U1은 1회 동작용 — 동작 후 해당 요소 교체</span></div></li><li><div><b>설치 방식</b><span>배전반 상부 박스 · 케이블실 · 별도 반 · 서비스 박스 (24 kV 이하) · 인출형</span></div></li></ol></div>
+ <div class="block">${blockHead('구성 검토 포인트')}<ol class="numlist"><li><div><b>인입 구성</b><span>단독 인입 또는 이중 인입 + 모선 연결 차단기</span></div></li><li><div><b>피더 유닛 선택</b><span>REA 103 · 105 · 107 — 선택 트립이 필요하면 REA 105</span></div></li><li><div><b>Optolink 채널</b><span>REA 101당 2채널 — 과전류 정보 교환과 UFES 트리거를 함께 쓰면 채널 배분 검토</span></div></li><li><div><b>UFES 정격</b><span>계통 전압 · 예상 단락전류가 U1 정격 이내인지 확인</span></div></li><li><div><b>인입 선로측 아크</b><span>CT 전원측 고장은 과전류 조건이 성립하지 않으므로 상위 보호와 함께 검토</span></div></li></ol><p class="note">구성별 동작(고장 위치 · 트립 순서 · 아크 지속 시간)은 상담 시 시뮬레이터로 시연합니다.<br>참고: ABB REA 10_ Product Guide (1MRS756449), ABB UFES Leaflet 2459 (2018.09)</p></div>
+ <div class="block">${blockHead('관련 제품')}${relCards(['abb-rea','abb-ufes','abb-afdd','se-afdd','sd-afdd','abb-relion','se-easergy'])}</div>`;
 }
 function pgSolThermal(){
  const D=[['정상 · 과부하','접속부 · 반 내부 온도 상승','TH110 · CL110','#2BD4A0'],['절연 열분해','케이블 피복에서 가스 · 미세입자 발생','HeatTag','#F0C43C'],['연기','연기 발생','연기 감지기','#F08A28'],['발화','화염 · 화재','화재 감지기','#E5484D']];
@@ -2735,6 +2752,8 @@ function refreshProducts(){
 }
 /* Manufacturer documents per product: [title, language, url]. Official ABB Library links. */
 const DOCS={
+ 'abb-rea':[['REA 아크 보호 시스템 (ABB 제품 페이지)','EN','https://new.abb.com/medium-voltage/apparatus/arc-fault-protection/arc-fault-protection-system-rea']],
+ 'abb-ufes':[['UFES Leaflet (2018.09)','EN','https://library.e.abb.com/public/634c163f912a40d49042aa510ccc112d/UFES_Leaflet%202459_EN_V09.18.pdf']],
  'abb-relion':[['REX615 Product Guide','EN','https://library.abb.com/d/2NGA001867'],['REX640 Product Guide','EN','https://library.abb.com/d/1MRS759144']],
  'abb-sue':[['SUE 4000 Technical Data Sheet','EN','https://library.abb.com/d/1VBX110001P0100']],
  'abb-sync6':[['SYNCHROTACT 6 Brochure','EN','https://library.e.abb.com/public/dd24007303b1471a9ff6e014bc4b131e/SYNCHROTACT%206%20Brochure%20A4%20size.pdf']],
