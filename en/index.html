@@ -1040,6 +1040,7 @@ table.wth thead th{white-space:normal}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .mq-track{flex-wrap:wrap;width:auto;justify-content:center}
 }
+.abars{display:grid;gap:10px;margin:6px 0 10px}.abar{display:grid;grid-template-columns:minmax(150px,220px) 1fr minmax(120px,190px);align-items:center;gap:12px;font-size:13.5px}.abl{font-weight:600}.abt{height:14px;background:var(--well,#EEF2F5);border:1px solid var(--line)}.abt i{display:block;height:100%;min-width:4px}.abar em{font-style:normal;color:var(--muted);font-size:12.5px}@media(max-width:720px){.abar{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1491,6 +1492,17 @@ function miniProduct(kind){
   s+=q.poly(q.qY(-2.1,2.5,2.3,3.5,yF),'#2B3A48');[[-1.7,'#3DCD58'],[-1.1,'#3DCD58'],[-.5,'#F0A928']].forEach(([xa,c])=>s+=q.poly(q.qY(xa,xa+.35,2.75,3.1,yF),c));
   const a=q.ip(2.1,0,4.05),b=q.ip(2.1,0,6.1);s+=`<path d="M${f1(a[0])} ${f1(a[1])}V${f1(b[1])}" stroke="#5B6670" stroke-width="3" stroke-linecap="round"/>`}
  else if(kind==='pmescreen'){const q=kit(17,120,96);s+=q.monitor(-2,-1.2)}
+ else if(kind==='rea'){const q=kit(13,120,96);s+=q.box(-3.4,-1.4,0,7,2.8,.25,MAT.plinth)+q.box(-3,-1,.25,6.2,2,4.4,{t:'#E9EDF0',l:'#D5DCE2',r:'#BBC5CE'});const yF=1;
+  s+=q.poly(q.qY(-2.5,2.7,2.9,4.1,yF),'#2B3A48');[['#3DCD58'],['#3DCD58'],['#F0A928'],['#E5484D'],['#8A96A1']].forEach(([c],i)=>s+=q.poly(q.qY(-2.1+i*.9,-1.65+i*.9,3.3,3.7,yF),c));
+  s+=q.poly(q.qY(-2.5,-.6,.8,1.3,yF),'#C9D2DA')+q.poly(q.qY(.4,2.7,.8,2.2,yF),'#DDE3E8');
+  const a=q.ip(2.4,0,4.65),b=q.ip(5.4,-1.2,6.6),c=q.ip(6.6,2.2,3.2),d=q.ip(3.6,1.1,1.1);
+  s+=`<path d="M${f1(a[0])} ${f1(a[1])}C${f1(b[0])} ${f1(b[1])} ${f1(c[0]+30)} ${f1(c[1]-34)} ${f1(c[0])} ${f1(c[1])}S${f1(d[0]+18)} ${f1(d[1]+10)} ${f1(d[0])} ${f1(d[1])}" fill="none" stroke="#F0A928" stroke-width="2.6" stroke-linecap="round"/>`;
+  const L=q.ip(-4.6,1.4,.9);s+=q.box(-5.1,.9,0,1,1,.9,{t:'#5B6670',l:'#4A545E',r:'#3B444D'})+`<ellipse cx="${f1(L[0])}" cy="${f1(L[1]-1)}" rx="5.2" ry="3" fill="#5CF0FA" opacity=".9"/>`}
+ else if(kind==='ufes'){const q=kit(12,120,104);s+=q.box(-4.2,-1.8,0,8.4,3.6,.3,MAT.plinth);
+  const cyl=(x,y,z0,h,r,top,side)=>{const A=q.ip(x,y,z0),B=q.ip(x,y,z0+h),rx=r*q.K*1.2247,ry=rx/1.732;
+   return `<path d="M${f1(A[0]-rx)} ${f1(A[1])}V${f1(B[1])}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(B[0]+rx)} ${f1(B[1])}V${f1(A[1])}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(A[0]-rx)} ${f1(A[1])}Z" fill="${side}" stroke="rgba(40,60,80,.18)" stroke-width=".6"/><ellipse cx="${f1(B[0])}" cy="${f1(B[1])}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${top}" stroke="rgba(40,60,80,.18)" stroke-width=".6"/>`};
+  [-2.6,0,2.6].forEach(x=>{s+=cyl(x,0,.3,3.2,.85,'#DCE3E9','#AEB9C3')+cyl(x,0,3.5,2.2,.55,'#F2F5F7','#C9D2DA')+cyl(x,0,5.7,.5,.75,'#E07800','#C86A00')});
+  s+=q.box(4.6,-1,0,1.8,1.8,2.4,{t:'#4B5A68',l:'#3B4855',r:'#2F3A45'});const yF=.8;s+=q.poly(q.qY(4.9,5.4,1.6,1.9,yF),'#3DCD58')+q.poly(q.qY(5.6,6.1,1.6,1.9,yF),'#E5484D')}
  return `<svg viewBox="0 0 240 180" class="iso mini\" role="img" aria-label="Product illustration">${s}</svg>`;
 }
 
@@ -1793,6 +1805,8 @@ const PRODUCTS=[
  P('abb-islimiter','abb','breaker','Fault current limiter','Is-Limiter','abb_islimiter_v2',['Interrupts fault current within a few ms','Keeps existing breaker · busbar ratings','Installed in large plants in Korea']),
  P('abb-lvcb','abb','lv','LV circuit breakers','ACB · MCCB · MCB','abb_lvcb',['Auxiliary relays','For switchboards · plants']),
  P('abb-afdd','abb','lv','Arc fault detection device','AFDD · S-ARC1 · DS-ARC1','abb_afdd',['LV arc fault detection · interruption','Electrical fire prevention']),
+ P('abb-rea','abb','relay','Arc fault protection system','REA 101 · 103 · 105 · 107',null,['Arc light + overcurrent, trip command within 2.5 ms','Zone-selective tripping and fault location with extension units','Air-insulated LV and MV switchgear']),
+ P('abb-ufes','abb','breaker','Ultra-Fast Earthing Switch','UFES · QRU100 · U1',null,['3-phase earthing within 1.5 ms, arc extinguished within 4 ms','Works with the REA system (QRU100 tripping unit)','From 1.4 kV LV up to 36 kV MV (40.5 kV on request)']),
  P('abb-tx','abb','pa','Transmitters','Pressure · temperature · flow','abb_tx',['Process automation (PA) instrumentation']),
  P('abb-pos','abb','pa','Valve positioners','Positioner','abb_pos',['For plants · power generation']),
  P('abb-ana','abb','pa','Analyzers','Analyzer','abb_ana',['Process analysis']),
@@ -2050,7 +2064,7 @@ const chipBrand=k=>{const b=BRANDS[k];return `<span class="chip" style="--bc:${b
 const waveIcon=`<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 20 Q12 2 22 20 T42 20 T62 20 T82 20 T102 20 T122 20" fill="none" stroke="currentColor" stroke-width="3" opacity=".35"/><path d="M2 20 Q12 6 22 20 T42 20 T62 20 T82 20 T102 20" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 function pImg(p){
  if(p.img)return `<img src="${A(p.img)}" alt="${esc(p.name)} ${esc(p.model)}" loading="lazy">`;
- const mk={'sf-svg':'container','sf-pq':'pqcab','sf-sa':'relaypanel','se-th110':'thsensor','se-heattag':'heattag','se-pas600':'gateway','se-pme':'pmescreen'}[p.id];if(mk)return ISO.miniProduct(mk);
+ const mk={'sf-svg':'container','sf-pq':'pqcab','sf-sa':'relaypanel','se-th110':'thsensor','se-heattag':'heattag','se-pas600':'gateway','se-pme':'pmescreen','abb-rea':'rea','abb-ufes':'ufes'}[p.id];if(mk)return ISO.miniProduct(mk);
  const b=BRANDS[p.brand];
  return `<div class="plate" style="--bc:${b.color};color:${b.color}"><span class="pl-b">${esc(b.name)}</span>${p.cat==='pq'?waveIcon:''}<span class="pl-m">${esc(p.model)}</span></div>`;
 }
@@ -2086,7 +2100,7 @@ const SLIDES_ALL=[
   cta:[['solutions-mcc','View solution','pri'],['products-schneider','Schneider products','ghost']],
   vis:()=>`<div class="iso-vis" id="isoHeroMC">${ISO.sceneMCC()}</div><p class="iso-cap"><b>SMART MCC</b><span>EOCR motor protection → EOCR Edge data collection → monitoring · predictive maintenance</span></p>`},
  {id:'arc',on:true,since:'2026-11',eb:'ARC · FIRE SAFETY',h:'Stop the arc first:<br>electrical fire prevention',
-  p:'AFDDs protect LV distribution boards and arc protection relays protect MV switchgear. AFDDs from ABB, Schneider and Sangdo Electric are selected for each site.',
+  p:'AFDDs protect LV distribution boards; the ABB REA arc fault protection system and the Ultra-Fast Earthing Switch (UFES) protect MV switchgear. AFDDs from ABB, Schneider and Sangdo Electric are selected for each site.',
   cta:[['solutions-arc','View solution','pri'],['contact','Request consultation','ghost']],
   vis:()=>`<div class="iso-vis" id="isoHeroAR">${ISO.sceneARC()}</div><p class="iso-cap"><b id="arHeroStep">01 / 03</b><span id="arHeroCap">${HCAP.ar[0]}</span></p>`},
  {id:'thermal',on:true,since:'2026-11',eb:'THERMAL MONITORING',h:'Detect switchgear overheating<br>before smoke appears',
@@ -2431,9 +2445,12 @@ function pgSolArc(){
    <tr><th style="font-weight:600">Scope</th><td>Branch circuits in distribution boards (sockets, lighting, small loads)</td><td>Inside switchgear (busbar, breaker and cable compartments)</td></tr>
    <tr><th style="font-weight:600">Detection</th><td>Current waveform analysis for series and parallel arcs</td><td>Arc light (optical sensor) together with overcurrent</td></tr>
    <tr><th style="font-weight:600">Action</th><td>Trips only the affected branch circuit</td><td>High-speed trip of the upstream breaker limits arc energy</td></tr>
-   <tr><th style="font-weight:600">Related products</th><td>ABB S-ARC1 · DS-ARC1 / Schneider Acti9 Active / Sangdo Electric intelligent AFDD</td><td>ABB REX615 / Schneider Easergy P3</td></tr>
+   <tr><th style="font-weight:600">Related products</th><td>ABB S-ARC1 · DS-ARC1 / Schneider Acti9 Active / Sangdo Electric intelligent AFDD</td><td>ABB REA 101 · 103 · 105 · 107 + UFES / ABB REX615 / Schneider Easergy P3</td></tr>
   </tbody></table></div><p class="note">Scope and products are reviewed together with the site distribution layout and load characteristics.</p></div>
- <div class="block">${blockHead('Related products')}${relCards(['abb-afdd','se-afdd','sd-afdd','abb-relion','se-easergy'])}</div>`;
+ <div class="block">${blockHead('MV arc protection — ABB REA system')}<p class="lead">Optical sensors detect the arc light while the REA 101 main module checks overcurrent (I>); trip commands go to the breakers feeding the fault zone within 2.5 ms</p><div class="tbl-wrap"><table><thead><tr><th>Module</th><th>Role</th><th>Sensor inputs</th><th>Trip outputs</th></tr></thead><tbody><tr><th style="font-weight:600">REA 101 (main)</th><td>Overcurrent (I>) decision · system master, up to 10 extension units (5 each on Port A · B)</td><td>1 fiber sensor</td><td>High-speed outputs HSO1 · HSO2 (within 2.5 ms) + trip relay</td></tr><tr><th style="font-weight:600">REA 103 (extension)</th><td>Arc light detection · fault location (reported to REA 101)</td><td>2 fiber sensors</td><td>—</td></tr><tr><th style="font-weight:600">REA 105 (extension)</th><td>Arc light detection; selective trip when REA 101 reports overcurrent at the same time</td><td>1 fiber sensor</td><td>1 high-speed output HSO</td></tr><tr><th style="font-weight:600">REA 107 (extension)</th><td>Lens point sensors per compartment · fault location (reported to REA 101)</td><td>8 lens sensors</td><td>—</td></tr></tbody></table></div><ol class="numlist"><li><div><b>Light + current</b><span>Trips only when arc light and overcurrent are present together, avoiding false trips from external light</span></div></li><li><div><b>Zone-selective tripping</b><span>A feeder cable compartment arc trips only that feeder via REA 105; a busbar arc trips the incomer via REA 101</span></div></li><li><div><b>Breaker failure (CBFP)</b><span>If the breaker does not open, the trip is extended upstream after 100 · 150 ms</span></div></li><li><div><b>Double incomer · bus tie</b><span>Overcurrent status is shared between REA 101 modules via Optolink or REA 105, so both sources are tripped</span></div></li></ol></div>
+ <div class="block">${blockHead('Ultra-fast arc extinction — ABB UFES')}<p class="lead">When REA detects an arc, the UFES primary switching elements (U1) short-circuit the three phases to earth within 1.5 ms and extinguish the arc within 4 ms. The upstream breaker then clears the fault current</p><div class="abars"><div class="abar"><span class="abl">Overcurrent relay time grading</span><div class="abt"><i style="width:100%;background:#E5484D"></i></div><em>hundreds of ms</em></div><div class="abar"><span class="abl">REA + breaker trip</span><div class="abt"><i style="width:22%;background:#F0A928"></i></div><em>2.5 ms + breaker operating time</em></div><div class="abar"><span class="abl">REA + UFES</span><div class="abt"><i style="width:3%;background:#2BD4A0"></i></div><em>extinguished within 4 ms</em></div></div><p class="note">Arc duration comparison (concept) — breaker operating time depends on the breaker type; the shorter the arc, the lower the arc energy and equipment damage.</p><div class="tbl-wrap"><table><thead><tr><th>U1 rated voltage</th><th>Rated short-time current</th><th>Note</th></tr></thead><tbody><tr><th style="font-weight:600">36 kV</th><td>40 kA · 3 s</td><td>40.5 kV on request</td></tr><tr><th style="font-weight:600">17.5 kV</th><td>50 kA · 3 s</td><td>63 kA · 1 s</td></tr><tr><th style="font-weight:600">1.4 kV (LV)</th><td>100 kA · 0.5 s</td><td>—</td></tr></tbody></table></div><ol class="numlist"><li><div><b>Components</b><span>QRU100 tripping unit + three U1 primary switching elements (one per phase)</span></div></li><li><div><b>REA interface</b><span>QRU100 uses external detection only — triggered by REA 101 Optolink or high-speed output (HSO)</span></div></li><li><div><b>After operation</b><span>U1 is a single-operation element — replace the element after operation</span></div></li><li><div><b>Installation</b><span>Top box · cable compartment · separate panel · service box (≤24 kV) · withdrawable</span></div></li></ol></div>
+ <div class="block">${blockHead('Configuration checkpoints')}<ol class="numlist"><li><div><b>Incomer layout</b><span>Single incomer, or double incomer + bus tie breaker</span></div></li><li><div><b>Feeder module</b><span>REA 103 · 105 · 107 — REA 105 when selective tripping is needed</span></div></li><li><div><b>Optolink channels</b><span>2 per REA 101 — plan the allocation when sharing overcurrent status and triggering UFES</span></div></li><li><div><b>UFES rating</b><span>Check system voltage and prospective short-circuit current against the U1 rating</span></div></li><li><div><b>Incomer line-side arc</b><span>A fault on the source side of the CT gives no overcurrent condition; review it together with upstream protection</span></div></li></ol><p class="note">Behaviour per configuration (fault location, trip sequence, arc duration) is demonstrated with a simulator during consultation.<br>References: ABB REA 10_ Product Guide (1MRS756449), ABB UFES Leaflet 2459 (2018.09)</p></div>
+ <div class="block">${blockHead('Related products')}${relCards(['abb-rea','abb-ufes','abb-afdd','se-afdd','sd-afdd','abb-relion','se-easergy'])}</div>`;
 }
 function pgSolThermal(){
  const D=[['Normal · overload','Connection and panel temperature rise','TH110 · CL110','#2BD4A0'],['Insulation decomposition','Gas and micro-particles released from cable insulation','HeatTag','#F0C43C'],['Smoke','Smoke appears','Smoke detector','#F08A28'],['Ignition','Flame · fire','Fire detector','#E5484D']];
@@ -2741,6 +2758,8 @@ function refreshProducts(){
 }
 /* Manufacturer documents per product: [title, language, url]. Official ABB Library links. */
 const DOCS={
+ 'abb-rea':[['REA arc fault protection system (ABB product page)','EN','https://new.abb.com/medium-voltage/apparatus/arc-fault-protection/arc-fault-protection-system-rea']],
+ 'abb-ufes':[['UFES Leaflet (2018.09)','EN','https://library.e.abb.com/public/634c163f912a40d49042aa510ccc112d/UFES_Leaflet%202459_EN_V09.18.pdf']],
  'abb-relion':[['REX615 Product Guide','EN','https://library.abb.com/d/2NGA001867'],['REX640 Product Guide','EN','https://library.abb.com/d/1MRS759144']],
  'abb-sue':[['SUE 4000 Technical Data Sheet','EN','https://library.abb.com/d/1VBX110001P0100']],
  'abb-sync6':[['SYNCHROTACT 6 Brochure','EN','https://library.e.abb.com/public/dd24007303b1471a9ff6e014bc4b131e/SYNCHROTACT%206%20Brochure%20A4%20size.pdf']],
